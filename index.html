@@ -1,187 +1,62 @@
-&lt;!DOCTYPE html&gt;
-&lt;html lang="en"&gt;
-&lt;head&gt;
-  &lt;meta charset="UTF-8" /&gt;
-  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
-  &lt;title&gt;Swati Bhel Center - Digital Menu&lt;/title&gt;
-  &lt;style&gt;
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-    body {
-      background-color: #fffaf3;
-      color: #2b2118;
-      padding-bottom: 40px;
-    }
-    header {
-      background: linear-gradient(135deg, #e65100, #ff8f00);
-      color: #ffffff;
-      text-align: center;
-      padding: 28px 16px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
-    }
-    header h1 {
-      font-size: 1.9rem;
-      letter-spacing: 0.5px;
-      margin-bottom: 6px;
-    }
-    header p {
-      font-size: 0.95rem;
-      opacity: 0.95;
-    }
-    .container {
-      max-width: 900px;
-      margin: 24px auto;
-      padding: 0 16px;
-    }
-    .section-title {
-      font-size: 1.3rem;
-      color: #bf360c;
-      border-bottom: 2px solid #ffcc80;
-      padding-bottom: 6px;
-      margin-bottom: 18px;
-    }
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-    }
-    .menu-card {
-      background: #ffffff;
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-      border: 1px solid #ffe0b2;
-      display: flex;
-      flex-direction: column;
-    }
-    .menu-card img {
-      width: 100%;
-      height: 190px;
-      object-fit: cover;
-      background-color: #f5e6d3;
-    }
-    .card-body {
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-      justify-content: space-between;
-    }
-    .item-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-    .item-name {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #3e2723;
-    }
-    .item-price {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #e65100;
-      background: #fff3e0;
-      padding: 3px 10px;
-      border-radius: 20px;
-    }
-    .item-desc {
-      font-size: 0.9rem;
-      color: #6d4c41;
-      line-height: 1.4;
-    }
-    footer {
-      text-align: center;
-      margin-top: 32px;
-      font-size: 0.85rem;
-      color: #8d6e63;
-    }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;header&gt;
-    &lt;h1&gt;Swati Bhel Center&lt;/h1&gt;
-    &lt;p&gt;Fresh &amp; Authentic Indian Chaat • Scan to Order&lt;/p&gt;
-  &lt;/header&gt;
-
-  &lt;main class="container"&gt;
-    &lt;h2 class="section-title"&gt;Our Special Chaat Menu&lt;/h2&gt;
-    &lt;div class="menu-grid"&gt;
-      &lt;div class="menu-card"&gt;
-        &lt;img src="./1797612668393.png" alt="Ragda Puri" /&gt;
-        &lt;div class="card-body"&gt;
-          &lt;div class="item-header"&gt;
-            &lt;span class="item-name"&gt;Ragda Puri&lt;/span&gt;
-            &lt;span class="item-price"&gt;₹50&lt;/span&gt;
-          &lt;/div&gt;
-          &lt;p class="item-desc"&gt;Crispy puris topped with warm spiced white peas ragda, tangy tamarind &amp; mint chutneys, onions, and fine sev.&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-
-      &lt;div class="menu-card"&gt;
-        &lt;img src="./1797612670462.png" alt="Shev Puri" /&gt;
-        &lt;div class="card-body"&gt;
-          &lt;div class="item-header"&gt;
-            &lt;span class="item-name"&gt;Shev Puri&lt;/span&gt;
-            &lt;span class="item-price"&gt;₹50&lt;/span&gt;
-          &lt;/div&gt;
-          &lt;p class="item-desc"&gt;Flat crispy puris loaded with seasoned potatoes, onions, sweet-spicy chutneys, and generous crunchy sev.&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-
-      &lt;div class="menu-card"&gt;
-        &lt;img src="./1797612672879.png" alt="Dahi Puri" /&gt;
-        &lt;div class="card-body"&gt;
-          &lt;div class="item-header"&gt;
-            &lt;span class="item-name"&gt;Dahi Puri&lt;/span&gt;
-            &lt;span class="item-price"&gt;₹60&lt;/span&gt;
-          &lt;/div&gt;
-          &lt;p class="item-desc"&gt;Hollow puris stuffed with potatoes and sprouts, drenched in chilled creamy yogurt, sweet &amp; green chutneys, and sev.&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-
-      &lt;div class="menu-card"&gt;
-        &lt;img src="./1797612674222.png" alt="Bhel Puri" /&gt;
-        &lt;div class="card-body"&gt;
-          &lt;div class="item-header"&gt;
-            &lt;span class="item-name"&gt;Bhel Puri&lt;/span&gt;
-            &lt;span class="item-price"&gt;₹45&lt;/span&gt;
-          &lt;/div&gt;
-          &lt;p class="item-desc"&gt;Puffed rice tossed with crunchy papdi, boiled potatoes, onions, tomatoes, coriander, and zesty chutneys.&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-
-      &lt;div class="menu-card"&gt;
-        &lt;img src="./1797612674555.png" alt="Pani Puri" /&gt;
-        &lt;div class="card-body"&gt;
-          &lt;div class="item-header"&gt;
-            &lt;span class="item-name"&gt;Pani Puri&lt;/span&gt;
-            &lt;span class="item-price"&gt;₹40&lt;/span&gt;
-          &lt;/div&gt;
-          &lt;p class="item-desc"&gt;Crispy puris filled with spiced potato-chickpea mix served with chilled mint-coriander teekha &amp; meetha pani.&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-
-      &lt;div class="menu-card"&gt;
-        &lt;img src="./1797612676552.png" alt="Ragda Mix" /&gt;
-        &lt;div class="card-body"&gt;
-          &lt;div class="item-header"&gt;
-            &lt;span class="item-name"&gt;Ragda Mix&lt;/span&gt;
-            &lt;span class="item-price"&gt;₹55&lt;/span&gt;
-          &lt;/div&gt;
-          &lt;p class="item-desc"&gt;Hearty blend of hot spiced ragda, crushed puris, farsan, fresh onions, tangy chutneys, and sev.&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-  &lt;/main&gt;
-
-  &lt;footer&gt;
-    &lt;p&gt;Thank you for visiting Swati Bhel Center!&lt;/p&gt;
-  &lt;/footer&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+​<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Swati Bhel Center - Digital Menu</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { background-color: #fffaf3; color: #2b2118; padding-bottom: 40px; }
+header { background: linear-gradient(135deg, #e65100, #ff8f00); color: #ffffff; text-align: center; padding: 28px 16px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15); }
+header h1 { font-size: 1.9rem; letter-spacing: 0.5px; margin-bottom: 6px; }
+header p { font-size: 0.95rem; opacity: 0.95; }
+.container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+.section-title { font-size: 1.3rem; color: #bf360c; border-bottom: 2px solid #ffcc80; padding-bottom: 6px; margin-bottom: 18px; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.menu-card { background: #ffffff; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); border: 1px solid #ffe0b2; display: flex; flex-direction: column; }
+.menu-card img { width: 100%; height: 190px; object-fit: cover; background-color: #f5e6d3; }
+.card-body { padding: 14px 16px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
+.item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.item-name { font-size: 1.15rem; font-weight: 700; color: #3e2723; }
+.item-price { font-size: 1.05rem; font-weight: 700; color: #e65100; background: #fff3e0; padding: 3px 10px; border-radius: 20px; }
+.item-desc { font-size: 0.9rem; color: #6d4c41; line-height: 1.4; }
+footer { text-align: center; margin-top: 32px; font-size: 0.85rem; color: #8d6e63; }
+</style>
+</head>
+<body>
+<header>
+<h1>Swati Bhel Center</h1>
+​Fresh & Authentic Indian Chaat • Scan to Order
+​</header>
+<main class="container">
+<h2 class="section-title">Our Special Chaat Menu</h2>
+​<img src="./1797612668393.png" alt="Ragda Puri" />
+​Ragda Puri
+₹50
+​Crispy puris topped with warm spiced white peas ragda, tangy tamarind & mint chutneys, onions, and fine sev.
+​<img src="./1797612670462.png" alt="Shev Puri" />
+​Shev Puri
+₹50
+​Flat crispy puris loaded with seasoned potatoes, onions, sweet-spicy chutneys, and generous crunchy sev.
+​<img src="./1797612672879.png" alt="Dahi Puri" />
+​Dahi Puri
+₹60
+​Hollow puris stuffed with potatoes and sprouts, drenched in chilled creamy yogurt, sweet & green chutneys, and sev.
+​<img src="./1797612674222.png" alt="Bhel Puri" />
+​Bhel Puri
+₹45
+​Puffed rice tossed with crunchy papdi, boiled potatoes, onions, tomatoes, coriander, and zesty chutneys.
+​<img src="./1797612674555.png" alt="Pani Puri" />
+​Pani Puri
+₹40
+​Crispy puris filled with spiced potato-chickpea mix served with chilled mint-coriander teekha & meetha pani.
+​<img src="./1797612676552.png" alt="Ragda Mix" />
+​Ragda Mix
+₹55
+​Hearty blend of hot spiced ragda, crushed puris, farsan, fresh onions, tangy chutneys, and sev.
+​</main>
+<footer>
+​Thank you for visiting Swati Bhel Center!
+​</footer>
+</body>
+</html>
