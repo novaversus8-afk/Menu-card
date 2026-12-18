@@ -1,189 +1,86 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Swati Bhel Center - Digital Menu & Billing</title>
+  <title>Swati Bhel Center - Digital Menu & WhatsApp Billing</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { background: #fff7ed; color: #1f2937; padding-bottom: 120px; }
-    header {
-      background: linear-gradient(135deg, #ea580c, #dc2626);
-      color: #fff;
-      padding: 20px 16px;
-      text-align: center;
-      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-    header h1 { font-size: 1.7rem; letter-spacing: 0.5px; }
+    body { background: #fff7ed; color: #1f2937; padding-bottom: 150px; }
+    header { background: linear-gradient(135deg, #ea580c, #b91c1c); color: #fff; padding: 20px 16px; text-align: center; box-shadow: 0 4px 16px rgba(185, 28, 28, 0.28); position: sticky; top: 0; z-index: 10; }
+    header h1 { font-size: 1.75rem; letter-spacing: 0.6px; font-weight: 800; }
     header p { font-size: 0.92rem; opacity: 0.95; margin-top: 4px; }
     .container { max-width: 960px; margin: 0 auto; padding: 16px; }
-    .customer-bar {
-      background: #fff;
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 16px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    }
-    .customer-bar input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid #fed7aa;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      outline: none;
-    }
-    .customer-bar input:focus { border-color: #ea580c; }
+
+    .panel-box { background: #fff; border-radius: 16px; padding: 14px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); border: 1px solid #ffedd5; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: 1.2fr 0.8fr 1fr; gap: 10px; margin-top: 10px; }
+    @media (max-width: 600px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    .field-label { display: block; font-size: 0.78rem; font-weight: 700; color: #9a3412; margin-bottom: 4px; }
+    .panel-box input, .panel-box select { width: 100%; padding: 10px 12px; border: 1.5px solid #fed7aa; border-radius: 10px; font-size: 0.95rem; outline: none; background: #fff; }
+    .panel-box input:focus, .panel-box select:focus { border-color: #ea580c; }
+
     .menu-list { display: flex; flex-direction: column; gap: 14px; }
-    .card {
-      background: #fff;
-      border-radius: 18px;
-      padding: 12px 14px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
-      border: 1px solid #ffedd5;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .thumb-wrap {
-      width: 92px;
-      height: 92px;
-      border-radius: 14px;
-      overflow: hidden;
-      flex-shrink: 0;
-      background: #ffedd5;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid #fed7aa;
-      font-size: 0.72rem;
-      color: #9a3412;
-      text-align: center;
-      padding: 4px;
-    }
+    .card { background: #fff; border-radius: 18px; padding: 12px 14px; box-shadow: 0 3px 12px rgba(0,0,0,0.06); border: 1px solid #ffedd5; display: flex; align-items: center; gap: 14px; }
+    .thumb-wrap { width: 92px; height: 92px; border-radius: 14px; overflow: hidden; flex-shrink: 0; background: #ffedd5; border: 1px solid #fed7aa; display: flex; align-items: center; justify-content: center; }
     .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .card-info { flex: 1; min-width: 0; }
     .card-title { font-size: 1.15rem; font-weight: 700; color: #1f2937; }
     .card-sub { font-size: 0.9rem; color: #6b7280; margin-top: 2px; }
     .price { font-size: 1.15rem; font-weight: 800; color: #ea580c; margin-top: 8px; }
-    .qty-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: #fff7ed;
-      border: 1px solid #fdba74;
-      border-radius: 14px;
-      padding: 6px 10px;
-      flex-shrink: 0;
-    }
-    .qty-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      border: none;
-      background: #ea580c;
-      color: #fff;
-      font-size: 1.2rem;
-      font-weight: bold;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .qty-box { display: flex; align-items: center; gap: 10px; background: #fff7ed; border: 1px solid #fdba74; border-radius: 14px; padding: 6px 10px; flex-shrink: 0; }
+    .qty-btn { width: 32px; height: 32px; border-radius: 10px; border: none; background: #ea580c; color: #fff; font-size: 1.2rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .qty-btn.minus { background: #fed7aa; color: #9a3412; }
     .qty-btn:active { transform: scale(0.94); }
     .qty-val { font-weight: 700; min-width: 18px; text-align: center; font-size: 1.05rem; }
 
-    .order-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #1f2937;
-      color: #fff;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 -4px 16px rgba(0,0,0,0.2);
-      z-index: 20;
-    }
-    .order-summary-text { font-size: 0.95rem; }
-    .order-summary-text strong { font-size: 1.2rem; color: #fbbf24; }
-    .place-btn {
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 12px 20px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 3px 10px rgba(34,197,94,0.4);
-    }
+    .order-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #111827; color: #fff; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 -4px 18px rgba(0,0,0,0.25); z-index: 20; }
+    .order-summary-text { font-size: 0.92rem; }
+    .order-summary-text strong { font-size: 1.22rem; color: #fbbf24; }
+    .btn-group { display: flex; gap: 10px; }
+    .place-btn { background: linear-gradient(135deg, #22c55e, #15803d); color: #fff; border: none; border-radius: 12px; padding: 12px 18px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+    .wa-btn { background: linear-gradient(135deg, #25d366, #128c7e); color: #fff; border: none; border-radius: 12px; padding: 12px 18px; font-size: 1rem; font-weight: 700; cursor: pointer; }
 
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.68);
-      z-index: 50;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 50; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.active { display: flex; }
-    .bill-card {
-      width: 100%;
-      max-width: 400px;
-      background: linear-gradient(160deg, #fffbeb, #ffedd5);
-      border: 2px solid #f97316;
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
-      text-align: center;
-    }
-    .bill-header {
-      background: linear-gradient(135deg, #ea580c, #dc2626);
-      color: #fff;
-      padding: 12px;
-      border-radius: 12px;
-      margin-bottom: 12px;
-    }
-    .bill-meta { font-size: 0.85rem; color: #4b5563; margin-bottom: 10px; text-align: left; }
+    .bill-card { width: 100%; max-width: 420px; background: linear-gradient(165deg, #fffdf5, #fff7ed); border: 2.5px solid #d97706; border-radius: 22px; padding: 20px; box-shadow: 0 18px 40px rgba(0,0,0,0.35); text-align: center; position: relative; }
+    .bill-header { background: linear-gradient(135deg, #ea580c, #991b1b); color: #fff; padding: 14px; border-radius: 14px; margin-bottom: 12px; border-bottom: 3px solid #fbbf24; }
+    .bill-meta { font-size: 0.85rem; color: #374151; margin-bottom: 10px; text-align: left; background: #fff; border: 1px solid #fed7aa; border-radius: 10px; padding: 8px 10px; }
     .bill-items { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.92rem; text-align: left; }
-    .bill-items th, .bill-items td { padding: 6px 4px; border-bottom: 1px dashed #fdba74; }
-    .bill-total { font-size: 1.2rem; font-weight: 800; color: #b91c1c; margin: 12px 0; text-align: right; }
+    .bill-items th { color: #9a3412; font-weight: 700; border-bottom: 1.5px solid #f59e0b; padding: 6px 4px; }
+    .bill-items td { padding: 7px 4px; border-bottom: 1px dashed #fdba74; }
+    .bill-totals { margin-top: 8px; text-align: right; font-size: 0.92rem; color: #374151; line-height: 1.6; }
+    .bill-grand { font-size: 1.25rem; font-weight: 800; color: #b91c1c; margin-top: 6px; padding-top: 6px; border-top: 2px solid #f59e0b; }
     .modal-actions { display: flex; gap: 10px; margin-top: 14px; }
-    .btn-save { flex: 1; background: #2563eb; color: #fff; border: none; border-radius: 10px; padding: 10px; font-weight: 700; cursor: pointer; }
-    .btn-close { background: #6b7280; color: #fff; border: none; border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
+    .btn-save { flex: 1; background: #1d4ed8; color: #fff; border: none; border-radius: 10px; padding: 11px; font-weight: 700; cursor: pointer; }
+    .btn-close { background: #4b5563; color: #fff; border: none; border-radius: 10px; padding: 11px 14px; font-weight: 700; cursor: pointer; }
 
-    .admin-section { margin-top: 32px; background: #fff; border-radius: 16px; padding: 16px; border: 1px solid #e5e7eb; }
+    .admin-section { margin-top: 28px; background: #fff; border-radius: 16px; padding: 16px; border: 1px solid #e5e7eb; }
     .admin-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .admin-btn { background: #374151; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.88rem; }
+    .admin-btn { background: #1f2937; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.88rem; }
     .admin-body { display: none; margin-top: 14px; }
     .admin-body.open { display: block; }
-    .admin-order { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px; margin-bottom: 10px; font-size: 0.9rem; }
+    .admin-order { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px; margin-bottom: 10px; font-size: 0.9rem; line-height: 1.45; }
     .test-siren-btn { background: #dc2626; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; margin-bottom: 12px; margin-right: 8px; }
-    .test-chime-btn { background: #0f766e; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; margin-bottom: 12px; }
   </style>
 </head>
 <body>
   <header>
     <h1>Swati Bhel Center</h1>
-    <p>ताज़ा और चटपटी चाट • Digital Menu & Instant Billing</p>
+    <p>ताज़ा और चटपटी चाट</p>
   </header>
 
   <div class="container">
-    <div class="customer-bar">
-      <input type="text" id="custName" placeholder="कस्टमर का नाम (Customer Name)" />
-      <input type="text" id="tableNo" placeholder="टेबल नंबर / पार्सल (Table No.)" />
+    <div class="panel-box">
+      <div class="grid-2">
+        <div><label class="field-label">कस्टमर का नाम</label><input type="text" id="custName" placeholder="Customer Name" /></div>
+        <div><label class="field-label">टेबल नंबर / पार्सल</label><input type="text" id="tableNo" placeholder="Table No. / Parcel" /></div>
+      </div>
+      <div class="grid-3">
+        <div><label class="field-label">डिस्काउंट</label><input type="number" id="discountVal" min="0" value="0" oninput="updateSummary()" /></div>
+        <div><label class="field-label">टाइप</label><select id="discountType" onchange="updateSummary()"><option value="flat">₹ (Flat)</option><option value="percent">% (Percent)</option></select></div>
+        <div><label class="field-label">कस्टमर टाइमिंग</label><select id="prepTime"><option value="5 मिनट">5 मिनट</option><option value="10 मिनट" selected>10 मिनट</option><option value="15 मिनट">15 मिनट</option><option value="20 मिनट">20 मिनट</option></select></div>
+      </div>
     </div>
 
     <div class="menu-list" id="menuList"></div>
@@ -191,149 +88,90 @@
     <div class="admin-section">
       <div class="admin-header">
         <strong>Admin Panel (Owner Orders)</strong>
-        <button class="admin-btn" onclick="toggleAdmin()">Open Admin (PIN: 1234)</button>
+        <button class="admin-btn" onclick="openAdmin()">Open Admin</button>
       </div>
       <div class="admin-body" id="adminBody">
-        <button class="test-siren-btn" onclick="playOrderSiren()">Test Order Siren</button>
-        <button class="test-chime-btn" onclick="playBillChime()">Test Bill Chime</button>
+        <button class="test-siren-btn" onclick="playSiren()">Test Order Siren</button>
         <div id="adminOrdersList"></div>
       </div>
     </div>
   </div>
 
   <div class="order-bar">
-    <div class="order-summary-text">
-      Items: <span id="totalQty">0</span> | Total: <strong id="totalAmt">₹0</strong>
+    <div class="order-summary-text">Items: <span id="totalQty">0</span> | Payable: <strong id="totalAmt">₹0</strong></div>
+    <div class="btn-group">
+      <button class="place-btn" onclick="placeOrder()">Bill PDF/PNG</button>
+      <button class="wa-btn" onclick="sendWhatsApp()">WhatsApp</button>
     </div>
-    <button class="place-btn" onclick="placeOrder()">Place Order & Bill</button>
   </div>
 
   <div class="modal-backdrop" id="billModal">
-    <div class="bill-card" id="billCard">
-      <div class="bill-header">
-        <h2>SWATI BHEL CENTER</h2>
-        <small>Digital Order Receipt</small>
-      </div>
+    <div class="bill-card">
+      <div class="bill-header"><h2>SWATI BHEL CENTER</h2><small>Digital Order Receipt</small></div>
       <div class="bill-meta" id="billMeta"></div>
-      <table class="bill-items">
-        <thead>
-          <tr><th>Item</th><th>Qty</th><th>Price</th></tr>
-        </thead>
-        <tbody id="billItemsBody"></tbody>
-      </table>
-      <div class="bill-total" id="billTotal"></div>
-      <p style="font-size:0.82rem;color:#9a3412;">धन्यवाद! फिर पधारें 🙏</p>
+      <table class="bill-items"><thead><tr><th>Item</th><th>Qty</th><th>Amount</th></tr></thead><tbody id="billItemsBody"></tbody></table>
+      <div class="bill-totals">
+        <div id="billSubtotal">Subtotal: ₹0</div>
+        <div id="billDiscount">Discount: -₹0</div>
+        <div class="bill-grand" id="billTotal">Grand Total: ₹0</div>
+      </div>
       <div class="modal-actions">
-        <button class="btn-save" onclick="downloadBillImage()">Save Bill Image</button>
+        <button class="btn-save" onclick="downloadBillImage()">Save Bill</button>
         <button class="btn-close" onclick="closeBillModal()">Close</button>
       </div>
     </div>
   </div>
 
   <script>
-    // यहाँ अपनी असली फोटो का URL/पाथ और असली कीमत डालें (कोई नकली वैल्यू नहीं डाली गई है)
     const MENU_ITEMS = [
-      { id: 1, name: "Ragda Puri", hi: "रगड़ा पुरी", price: 0, img: "" },
-      { id: 2, name: "Shev Puri", hi: "सेव पुरी", price: 0, img: "" },
-      { id: 3, name: "Dahi Puri", hi: "दही पुरी", price: 0, img: "" },
-      { id: 4, name: "Bhel Puri", hi: "भेल पुरी", price: 0, img: "" },
-      { id: 5, name: "Pani Puri", hi: "पानी पुरी", price: 0, img: "" },
-      { id: 6, name: "Ragda Mix", hi: "रगड़ा मिक्स", price: 0, img: "" }
+      { id: 1, name: "Ragda Puri", hi: "रगड़ा पुरी", price: 50, img: "1797612668393.png" },
+      { id: 2, name: "Shev Puri", hi: "सेव पुरी", price: 50, img: "1797612670462.png" },
+      { id: 3, name: "Dahi Puri", hi: "दही पुरी", price: 60, img: "1797612672879.png" },
+      { id: 4, name: "Bhel Puri", hi: "भेल पुरी", price: 45, img: "1797612674222.png" },
+      { id: 5, name: "Pani Puri", hi: "पानी पुरी", price: 35, img: "1797612674355.png" },
+      { id: 6, name: "Ragda Mix", hi: "रगड़ा मिक्स", price: 55, img: "1797612676552.png" }
     ];
 
     const cart = {};
     let lastBillData = null;
-    let sharedAudioCtx = null;
 
-    function getAudioCtx() {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return null;
-      if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
-      if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume();
-      return sharedAudioCtx;
-    }
-
-    // 1. Order Siren Sound
-    function playOrderSiren() {
+    function playSiren() {
       try {
-        const ctx = getAudioCtx();
-        if (!ctx) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
         const now = ctx.currentTime;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-
         osc.type = "sawtooth";
         osc.frequency.setValueAtTime(650, now);
         osc.frequency.linearRampToValueAtTime(1350, now + 0.45);
         osc.frequency.linearRampToValueAtTime(650, now + 0.9);
-        osc.frequency.linearRampToValueAtTime(1350, now + 1.35);
-        osc.frequency.linearRampToValueAtTime(650, now + 1.8);
-
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.32, now + 0.06);
-        gain.gain.setValueAtTime(0.32, now + 1.65);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.85);
-
+        gain.gain.setValueAtTime(0.2, now);
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start(now);
-        osc.stop(now + 1.88);
-      } catch (err) {
-        console.warn("Siren blocked:", err);
-      }
+        osc.stop(now + 1);
+      } catch (e) {}
     }
 
-    // 2. Tap / Qty Sound
-    function playTapSound() {
-      try {
-        const ctx = getAudioCtx();
-        if (!ctx) return;
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(880, now);
-        gain.gain.setValueAtTime(0.08, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.1);
-      } catch (err) {}
-    }
-
-    // 3. Bill Chime Sound
-    function playBillChime() {
-      try {
-        const ctx = getAudioCtx();
-        if (!ctx) return;
-        const notes = [523.25, 659.25, 783.99];
-        notes.forEach((freq, idx) => {
-          const start = ctx.currentTime + idx * 0.12;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(freq, start);
-          gain.gain.setValueAtTime(0.14, start);
-          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.25);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(start);
-          osc.stop(start + 0.26);
-        });
-      } catch (err) {}
+    function calcTotals() {
+      let totalQty = 0, subtotal = 0;
+      MENU_ITEMS.forEach(item => { const q = cart[item.id] || 0; totalQty += q; subtotal += q * item.price; });
+      const dVal = Math.max(0, Number(document.getElementById("discountVal").value) || 0);
+      const dType = document.getElementById("discountType").value;
+      let discountAmt = dType === "percent" ? (subtotal * dVal) / 100 : dVal;
+      discountAmt = Math.min(subtotal, Math.round(discountAmt));
+      return { totalQty, subtotal, discountAmt, dVal, dType, finalTotal: Math.max(0, subtotal - discountAmt) };
     }
 
     function renderMenu() {
       const list = document.getElementById("menuList");
       list.innerHTML = MENU_ITEMS.map(item => {
         const q = cart[item.id] || 0;
-        const photoHtml = item.img
-          ? `<img src="${item.img}" alt="${item.name}" />`
-          : `<span>Add Photo</span>`;
         return `
           <div class="card">
-            <div class="thumb-wrap">${photoHtml}</div>
+            <div class="thumb-wrap"><img src="${item.img}" alt="${item.name}" /></div>
             <div class="card-info">
               <div class="card-title">${item.name}</div>
               <div class="card-sub">${item.hi}</div>
@@ -350,168 +188,102 @@
     }
 
     function updateQty(id, delta) {
-      playTapSound();
       const next = Math.max(0, (cart[id] || 0) + delta);
-      if (next === 0) delete cart[id];
-      else cart[id] = next;
+      if (next === 0) delete cart[id]; else cart[id] = next;
       document.getElementById("qty-" + id).textContent = next;
       updateSummary();
     }
 
     function updateSummary() {
-      let totalQty = 0;
-      let totalAmt = 0;
-      MENU_ITEMS.forEach(item => {
-        const q = cart[item.id] || 0;
-        totalQty += q;
-        totalAmt += q * item.price;
-      });
-      document.getElementById("totalQty").textContent = totalQty;
-      document.getElementById("totalAmt").textContent = "₹" + totalAmt;
+      const t = calcTotals();
+      document.getElementById("totalQty").textContent = t.totalQty;
+      document.getElementById("totalAmt").textContent = "₹" + t.finalTotal;
+    }
+
+    function getOrderData() {
+      const selected = MENU_ITEMS.filter(i => (cart[i.id] || 0) > 0).map(i => ({
+        name: i.name, hi: i.hi, qty: cart[i.id], price: i.price, subtotal: cart[i.id] * i.price
+      }));
+      const t = calcTotals();
+      const custName = document.getElementById("custName").value.trim() || "Customer";
+      const tableNo = document.getElementById("tableNo").value.trim() || "Table/Parcel";
+      const prepTime = document.getElementById("prepTime").value;
+      const orderId = "SBC-" + Math.floor(1000 + Math.random() * 9000);
+      return { orderId, custName, tableNo, prepTime, timeStr: new Date().toLocaleTimeString(), items: selected, subtotal: t.subtotal, discountAmt: t.discountAmt, total: t.finalTotal };
     }
 
     function placeOrder() {
-      const selected = MENU_ITEMS.filter(i => (cart[i.id] || 0) > 0).map(i => ({
-        name: i.name,
-        qty: cart[i.id],
-        price: i.price,
-        subtotal: cart[i.id] * i.price
-      }));
+      const data = getOrderData();
+      if (data.items.length === 0) { alert("Please select items!"); return; }
+      lastBillData = data;
+      saveOrder(data);
+      playSiren();
 
-      if (selected.length === 0) {
-        alert("कृपया कम से कम एक आइटम चुनें! (Please select at least one item)");
-        return;
-      }
-
-      playOrderSiren();
-      setTimeout(playBillChime, 1900);
-
-      const custName = document.getElementById("custName").value.trim() || "Walk-in Customer";
-      const tableNo = document.getElementById("tableNo").value.trim() || "Counter";
-      const total = selected.reduce((sum, x) => sum + x.subtotal, 0);
-      const orderId = "SBC-" + Math.floor(1000 + Math.random() * 9000);
-      const timeStr = new Date().toLocaleString("en-IN");
-
-      lastBillData = { orderId, custName, tableNo, timeStr, items: selected, total };
-
-      const orders = JSON.parse(localStorage.getItem("sbc_orders") || "[]");
-      orders.unshift(lastBillData);
-      localStorage.setItem("sbc_orders", JSON.stringify(orders));
-
-      document.getElementById("billMeta").innerHTML = `
-        <div><strong>Order ID:</strong> ${orderId}</div>
-        <div><strong>Customer:</strong> ${custName} (${tableNo})</div>
-        <div><strong>Time:</strong> ${timeStr}</div>
-      `;
-
-      document.getElementById("billItemsBody").innerHTML = selected.map(it => `
-        <tr>
-          <td>${it.name}</td>
-          <td>${it.qty}</td>
-          <td>₹${it.subtotal}</td>
-        </tr>
-      `).join("");
-
-      document.getElementById("billTotal").textContent = "Grand Total: ₹" + total;
+      document.getElementById("billMeta").innerHTML = `<div><strong>Order:</strong> ${data.orderId}</div><div><strong>Customer:</strong> ${data.custName} (${data.tableNo})</div>`;
+      document.getElementById("billItemsBody").innerHTML = data.items.map(it => `<tr><td>${it.name}</td><td>${it.qty}</td><td>₹${it.subtotal}</td></tr>`).join("");
+      document.getElementById("billSubtotal").textContent = `Subtotal: ₹${data.subtotal}`;
+      document.getElementById("billDiscount").textContent = `Discount: -₹${data.discountAmt}`;
+      document.getElementById("billTotal").textContent = `Grand Total: ₹${data.total}`;
       document.getElementById("billModal").classList.add("active");
+    }
 
-      Object.keys(cart).forEach(k => delete cart[k]);
-      renderMenu();
-      updateSummary();
+    function saveOrder(data) {
+      const orders = JSON.parse(localStorage.getItem("sbc_orders") || "[]");
+      orders.unshift(data);
+      localStorage.setItem("sbc_orders", JSON.stringify(orders));
       renderAdminOrders();
     }
 
-    function closeBillModal() {
-      document.getElementById("billModal").classList.remove("active");
+    function sendWhatsApp() {
+      const data = getOrderData();
+      if (data.items.length === 0) { alert("Please select items!"); return; }
+      saveOrder(data);
+      let text = `*New Order: ${data.orderId}*\n*Customer:* ${data.custName} (${data.tableNo})\n\n`;
+      data.items.forEach(i => { text += `${i.name} (x${i.qty}): ₹${i.subtotal}\n`; });
+      text += `\n*Total:* ₹${data.total}\n*Prep Time:* ${data.prepTime}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
     }
 
-    function downloadBillImage() {
-      if (!lastBillData) return;
-      playBillChime();
-      const canvas = document.createElement("canvas");
-      const height = 260 + lastBillData.items.length * 32;
-      canvas.width = 480;
-      canvas.height = height;
-      const ctx = canvas.getContext("2d");
-
-      ctx.fillStyle = "#fffbeb";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#ea580c";
-      ctx.fillRect(0, 0, canvas.width, 74);
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 24px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("SWATI BHEL CENTER", 240, 36);
-      ctx.font = "14px sans-serif";
-      ctx.fillText("Digital Order Receipt", 240, 58);
-
-      ctx.fillStyle = "#1f2937";
-      ctx.textAlign = "left";
-      ctx.font = "14px sans-serif";
-      ctx.fillText("Order ID: " + lastBillData.orderId, 24, 102);
-      ctx.fillText("Customer: " + lastBillData.custName + " (" + lastBillData.tableNo + ")", 24, 124);
-      ctx.fillText("Time: " + lastBillData.timeStr, 24, 146);
-
-      let y = 182;
-      ctx.font = "bold 15px sans-serif";
-      ctx.fillText("Item", 24, y);
-      ctx.fillText("Qty", 300, y);
-      ctx.fillText("Amount", 380, y);
-      y += 12;
-      ctx.beginPath();
-      ctx.moveTo(24, y);
-      ctx.lineTo(456, y);
-      ctx.stroke();
-
-      ctx.font = "15px sans-serif";
-      lastBillData.items.forEach(it => {
-        y += 28;
-        ctx.fillText(it.name, 24, y);
-        ctx.fillText(String(it.qty), 305, y);
-        ctx.fillText("₹" + it.subtotal, 380, y);
-      });
-
-      y += 34;
-      ctx.font = "bold 18px sans-serif";
-      ctx.fillStyle = "#b91c1c";
-      ctx.fillText("Grand Total: ₹" + lastBillData.total, 24, y);
-
-      const link = document.createElement("a");
-      link.download = lastBillData.orderId + ".png";
-      link.href = canvas.toDataURL("image/png");
-      link.click();
-    }
-
-    function toggleAdmin() {
-      const body = document.getElementById("adminBody");
-      if (body.classList.contains("open")) {
-        body.classList.remove("open");
-        return;
-      }
-      const pin = prompt("Enter Admin PIN:");
+    function openAdmin() {
+      const pin = prompt("Enter PIN:");
       if (pin === "1234") {
-        body.classList.add("open");
+        document.getElementById("adminBody").classList.toggle("open");
         renderAdminOrders();
-      } else if (pin !== null) {
-        alert("Wrong PIN!");
+      } else {
+        alert("Wrong PIN");
       }
     }
 
     function renderAdminOrders() {
       const list = document.getElementById("adminOrdersList");
       const orders = JSON.parse(localStorage.getItem("sbc_orders") || "[]");
-      if (orders.length === 0) {
-        list.innerHTML = "<p>No orders yet.</p>";
-        return;
-      }
+      if (orders.length === 0) { list.innerHTML = "<p>No orders.</p>"; return; }
       list.innerHTML = orders.map(o => `
         <div class="admin-order">
           <strong>${o.orderId}</strong> - ${o.custName} (${o.tableNo}) | <strong>₹${o.total}</strong><br/>
-          <small>${o.timeStr}</small><br/>
+          <small>Ready: ${o.prepTime}</small><br/>
           ${o.items.map(i => `${i.name} x${i.qty}`).join(", ")}
         </div>
       `).join("");
+    }
+
+    function closeBillModal() { document.getElementById("billModal").classList.remove("active"); }
+
+    function downloadBillImage() {
+      if (!lastBillData) return;
+      const canvas = document.createElement("canvas");
+      canvas.width = 400; canvas.height = 300 + lastBillData.items.length * 30;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#fff"; ctx.fillRect(0,0, canvas.width, canvas.height);
+      ctx.fillStyle = "#000"; ctx.font = "bold 20px sans-serif";
+      ctx.fillText("SWATI BHEL CENTER", 100, 40);
+      let y = 80;
+      lastBillData.items.forEach(i => { ctx.fillText(`${i.name} x${i.qty} = ₹${i.subtotal}`, 20, y); y += 30; });
+      ctx.fillText(`Total: ₹${lastBillData.total}`, 20, y + 20);
+      const link = document.createElement('a');
+      link.download = `${lastBillData.orderId}.png`;
+      link.href = canvas.toDataURL();
+      link.click();
     }
 
     renderMenu();
