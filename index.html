@@ -62,6 +62,10 @@
       align-items: center;
       justify-content: center;
       border: 1px solid #fed7aa;
+      font-size: 0.72rem;
+      color: #9a3412;
+      text-align: center;
+      padding: 4px;
     }
     .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .card-info { flex: 1; min-width: 0; }
@@ -161,12 +165,13 @@
     .btn-close { background: #6b7280; color: #fff; border: none; border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
 
     .admin-section { margin-top: 32px; background: #fff; border-radius: 16px; padding: 16px; border: 1px solid #e5e7eb; }
-    .admin-header { display: flex; justify-content: space-between; align-items: center; }
+    .admin-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .admin-btn { background: #374151; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.88rem; }
     .admin-body { display: none; margin-top: 14px; }
     .admin-body.open { display: block; }
     .admin-order { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px; margin-bottom: 10px; font-size: 0.9rem; }
-    .test-siren-btn { background: #dc2626; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; margin-bottom: 12px; }
+    .test-siren-btn { background: #dc2626; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; margin-bottom: 12px; margin-right: 8px; }
+    .test-chime-btn { background: #0f766e; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; margin-bottom: 12px; }
   </style>
 </head>
 <body>
@@ -189,7 +194,8 @@
         <button class="admin-btn" onclick="toggleAdmin()">Open Admin (PIN: 1234)</button>
       </div>
       <div class="admin-body" id="adminBody">
-        <button class="test-siren-btn" onclick="playOrderSiren()">Test Order Siren Sound</button>
+        <button class="test-siren-btn" onclick="playOrderSiren()">Test Order Siren</button>
+        <button class="test-chime-btn" onclick="playBillChime()">Test Bill Chime</button>
         <div id="adminOrdersList"></div>
       </div>
     </div>
@@ -225,58 +231,36 @@
   </div>
 
   <script>
-    function makeChaatSvg(bg1, bg2, accent, garnish, label) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-        <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="${bg1}"/>
-            <stop offset="100%" stop-color="${bg2}"/>
-          </linearGradient>
-        </defs>
-        <rect width="120" height="120" rx="18" fill="url(#g)"/>
-        <ellipse cx="60" cy="74" rx="44" ry="22" fill="#e5e7eb" stroke="#9ca3af" stroke-width="2"/>
-        <ellipse cx="60" cy="70" rx="38" ry="17" fill="${accent}"/>
-        <circle cx="44" cy="64" r="10" fill="#d97706"/>
-        <circle cx="60" cy="60" r="11" fill="#b45309"/>
-        <circle cx="76" cy="64" r="10" fill="#d97706"/>
-        <circle cx="52" cy="72" r="9" fill="#f59e0b"/>
-        <circle cx="69" cy="72" r="9" fill="#f59e0b"/>
-        <circle cx="44" cy="62" r="4" fill="${garnish}"/>
-        <circle cx="60" cy="58" r="4.5" fill="${garnish}"/>
-        <circle cx="76" cy="62" r="4" fill="${garnish}"/>
-        <path d="M34 68 Q60 54 86 68" stroke="#facc15" stroke-width="2.5" fill="none" stroke-dasharray="4 3"/>
-        <circle cx="48" cy="55" r="2.2" fill="#16a34a"/>
-        <circle cx="66" cy="53" r="2.2" fill="#16a34a"/>
-        <circle cx="72" cy="70" r="2.2" fill="#dc2626"/>
-        <rect x="10" y="94" width="100" height="18" rx="9" fill="rgba(17,24,39,0.72)"/>
-        <text x="60" y="106" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">${label}</text>
-      </svg>`;
-      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
-    }
-
+    // यहाँ अपनी असली फोटो का URL/पाथ और असली कीमत डालें (कोई नकली वैल्यू नहीं डाली गई है)
     const MENU_ITEMS = [
-      { id: 1, name: "Ragda Puri", hi: "रगड़ा पुरी", price: 50, img: makeChaatSvg("#fef3c7", "#fde68a", "#f59e0b", "#16a34a", "Ragda Puri") },
-      { id: 2, name: "Shev Puri", hi: "सेव पुरी", price: 50, img: makeChaatSvg("#ffedd5", "#fed7aa", "#fb923c", "#dc2626", "Shev Puri") },
-      { id: 3, name: "Dahi Puri", hi: "दही पुरी", price: 60, img: makeChaatSvg("#fef9c3", "#fde047", "#ffffff", "#dc2626", "Dahi Puri") },
-      { id: 4, name: "Bhel Puri", hi: "भेल पुरी", price: 45, img: makeChaatSvg("#ffedd5", "#fdba74", "#fcd34d", "#15803d", "Bhel Puri") },
-      { id: 5, name: "Pani Puri", hi: "पानी पुरी", price: 35, img: makeChaatSvg("#dcfce7", "#bbf7d0", "#22c55e", "#15803d", "Pani Puri") },
-      { id: 6, name: "Ragda Mix", hi: "रगड़ा मिक्स", price: 55, img: makeChaatSvg("#fee2e2", "#fecaca", "#f97316", "#facc15", "Ragda Mix") }
+      { id: 1, name: "Ragda Puri", hi: "रगड़ा पुरी", price: 0, img: "" },
+      { id: 2, name: "Shev Puri", hi: "सेव पुरी", price: 0, img: "" },
+      { id: 3, name: "Dahi Puri", hi: "दही पुरी", price: 0, img: "" },
+      { id: 4, name: "Bhel Puri", hi: "भेल पुरी", price: 0, img: "" },
+      { id: 5, name: "Pani Puri", hi: "पानी पुरी", price: 0, img: "" },
+      { id: 6, name: "Ragda Mix", hi: "रगड़ा मिक्स", price: 0, img: "" }
     ];
 
     const cart = {};
     let lastBillData = null;
     let sharedAudioCtx = null;
 
+    function getAudioCtx() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+      if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume();
+      return sharedAudioCtx;
+    }
+
+    // 1. Order Siren Sound
     function playOrderSiren() {
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
-        if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume();
-
-        const now = sharedAudioCtx.currentTime;
-        const osc = sharedAudioCtx.createOscillator();
-        const gain = sharedAudioCtx.createGain();
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
 
         osc.type = "sawtooth";
         osc.frequency.setValueAtTime(650, now);
@@ -291,23 +275,65 @@
         gain.gain.exponentialRampToValueAtTime(0.001, now + 1.85);
 
         osc.connect(gain);
-        gain.connect(sharedAudioCtx.destination);
+        gain.connect(ctx.destination);
         osc.start(now);
         osc.stop(now + 1.88);
       } catch (err) {
-        console.warn("Audio siren blocked or unsupported:", err);
+        console.warn("Siren blocked:", err);
       }
+    }
+
+    // 2. Tap / Qty Sound
+    function playTapSound() {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, now);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      } catch (err) {}
+    }
+
+    // 3. Bill Chime Sound
+    function playBillChime() {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const notes = [523.25, 659.25, 783.99];
+        notes.forEach((freq, idx) => {
+          const start = ctx.currentTime + idx * 0.12;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.14, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.25);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.26);
+        });
+      } catch (err) {}
     }
 
     function renderMenu() {
       const list = document.getElementById("menuList");
       list.innerHTML = MENU_ITEMS.map(item => {
         const q = cart[item.id] || 0;
+        const photoHtml = item.img
+          ? `<img src="${item.img}" alt="${item.name}" />`
+          : `<span>Add Photo</span>`;
         return `
           <div class="card">
-            <div class="thumb-wrap">
-              <img src="${item.img}" alt="${item.name}" />
-            </div>
+            <div class="thumb-wrap">${photoHtml}</div>
             <div class="card-info">
               <div class="card-title">${item.name}</div>
               <div class="card-sub">${item.hi}</div>
@@ -324,6 +350,7 @@
     }
 
     function updateQty(id, delta) {
+      playTapSound();
       const next = Math.max(0, (cart[id] || 0) + delta);
       if (next === 0) delete cart[id];
       else cart[id] = next;
@@ -357,6 +384,7 @@
       }
 
       playOrderSiren();
+      setTimeout(playBillChime, 1900);
 
       const custName = document.getElementById("custName").value.trim() || "Walk-in Customer";
       const tableNo = document.getElementById("tableNo").value.trim() || "Counter";
@@ -399,6 +427,7 @@
 
     function downloadBillImage() {
       if (!lastBillData) return;
+      playBillChime();
       const canvas = document.createElement("canvas");
       const height = 260 + lastBillData.items.length * 32;
       canvas.width = 480;
