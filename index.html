@@ -1,225 +1,295 @@
-​<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Swati Bhel Center - Digital Menu & Billing</title>
-<style>
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-body { background: #fff7ed; color: #1f2937; padding-bottom: 120px; }
-header {
-background: linear-gradient(135deg, #ea580c, #dc2626);
-color: #fff;
-padding: 20px 16px;
-text-align: center;
-box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
-position: sticky;
-top: 0;
-z-index: 10;
-}
-header h1 { font-size: 1.7rem; letter-spacing: 0.5px; }
-header p { font-size: 0.92rem; opacity: 0.95; margin-top: 4px; }
-.container { max-width: 960px; margin: 0 auto; padding: 16px; }
-.customer-bar {
-background: #fff;
-border-radius: 14px;
-padding: 14px;
-margin-bottom: 16px;
-display: grid;
-grid-template-columns: 1fr 1fr;
-gap: 10px;
-box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-}
-.customer-bar input {
-width: 100%;
-padding: 10px 12px;
-border: 1.5px solid #fed7aa;
-border-radius: 10px;
-font-size: 0.95rem;
-outline: none;
-}
-.customer-bar input:focus { border-color: #ea580c; }
-.menu-grid {
-display: grid;
-grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-gap: 14px;
-}
-.card {
-background: #fff;
-border-radius: 16px;
-overflow: hidden;
-box-shadow: 0 3px 10px rgba(0,0,0,0.07);
-border: 1px solid #ffedd5;
-display: flex;
-flex-direction: column;
-justify-content: space-between;
-}
-.card img {
-width: 100%;
-height: 165px;
-object-fit: cover;
-background: #ffedd5;
-}
-.card-body { padding: 14px; }
-.card-title { font-size: 1.15rem; font-weight: 700; color: #9a3412; }
-.card-sub { font-size: 0.85rem; color: #6b7280; margin: 4px 0 10px; }
-.card-footer {
-display: flex;
-align-items: center;
-justify-content: space-between;
-margin-top: 8px;
-}
-.price { font-size: 1.15rem; font-weight: 800; color: #16a34a; }
-.qty-box {
-display: flex;
-align-items: center;
-gap: 10px;
-background: #fff7ed;
-border: 1px solid #fdba74;
-border-radius: 999px;
-padding: 4px 10px;
-}
-.qty-btn {
-width: 28px;
-height: 28px;
-border-radius: 50%;
-border: none;
-background: #ea580c;
-color: #fff;
-font-size: 1.1rem;
-font-weight: bold;
-cursor: pointer;
-}
-.qty-btn:active { transform: scale(0.94); }
-.qty-val { font-weight: 700; min-width: 18px; text-align: center; }order-bar {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: #1f2937;
-  color: #fff;
-  padding: 12px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  box-shadow: 0 -4px 16px rgba(0,0,0,0.2);
-  z-index: 20;
-}
-.order-summary-text { font-size: 0.95rem; }
-.order-summary-text strong { font-size: 1.2rem; color: #fbbf24; }
-.place-btn {
-  background: linear-gradient(135deg, #22c55e, #16a34a);
-  color: #fff;
-  border: none;
-  border-radius: 12px;
-  padding: 12px 20px;
-  font-size: 1rem;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 3px 10px rgba(34,197,94,0.4);
-}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swati Bhel Center - Digital Menu & Billing</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: #fff7ed; color: #1f2937; padding-bottom: 120px; }
+    header {
+      background: linear-gradient(135deg, #ea580c, #dc2626);
+      color: #fff;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header h1 { font-size: 1.7rem; letter-spacing: 0.5px; }
+    header p { font-size: 0.92rem; opacity: 0.95; margin-top: 4px; }
+    .container { max-width: 960px; margin: 0 auto; padding: 16px; }
+    .customer-bar {
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    @media (max-width: 600px) {
+      .customer-bar { grid-template-columns: 1fr; }
+    }
+    .customer-bar input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #fed7aa;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .customer-bar input:focus { border-color: #ea580c; }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+      border: 1px solid #ffedd5;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      background: #ffedd5;
+    }
+    .card-body { padding: 14px; }
+    .card-title { font-size: 1.15rem; font-weight: 700; color: #9a3412; }
+    .card-sub { font-size: 0.85rem; color: #6b7280; margin: 4px 0 10px; }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+    .price { font-size: 1.15rem; font-weight: 800; color: #16a34a; }
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: #ea580c;
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .qty-btn:active { transform: scale(0.94); }
+    .qty-val { font-weight: 700; min-width: 18px; text-align: center; }
 
-/* Digital Receipt Modal */
-.modal-backdrop {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.68);
-  z-index: 50;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-}
-.modal-backdrop.active { display: flex; }
-.bill-card {
-  width: 100%;
-  max-width: 400px;
-  background: linear-gradient(160deg, #fffbeb, #ffedd5);
-  border: 2px solid #f97316;
-  border-radius: 20px;
-  padding: 20px;
-  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
-  text-align: center;
-}
-.bill-header {
-  background: linear-gradient(135deg, #ea580c, #dc2626);
-  color: #fff;
-  padding: 12px;
-  border-radius: 12px;
-  margin-bottom: 12px;
-}
-.bill-meta { font-size: 0.85rem; color: #4b5563; margin-bottom: 10px; text-align: left; }
-.bill-items {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 10px 0;
-  font-size: 0.92rem;
-  text-align: left;
-}
-.bill-items th, .bill-items td { padding: 6px 4px; border-bottom: 1px dashed #fdba74; }
-.bill-total {
-  font-size: 1.2rem;
-  font-weight: 800;
-  color: #b91c1c;
-  margin: 12px 0;
-  text-align: right;
-}
-.modal-actions { display: flex; gap: 10px; margin-top: 14px; }
-.btn-save {
-  flex: 1;
-  background: #2563eb;
-  color: #fff;
-  border: none;
-  border-radius: 10px;
-  padding: 10px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.btn-close {
-  background: #6b7280;
-  color: #fff;
-  border: none;
-  border-radius: 10px;
-  padding: 10px 14px;
-  font-weight: 700;
-  cursor: pointer;
-}
+    .order-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #1f2937;
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.2);
+      z-index: 20;
+    }
+    .order-summary-text { font-size: 0.95rem; }
+    .order-summary-text strong { font-size: 1.2rem; color: #fbbf24; }
+    .place-btn {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(34,197,94,0.4);
+      white-space: nowrap;
+    }
 
-/* Admin Panel */
-.admin-section {
-  margin-top: 32px;
-  background: #fff;
-  border-radius: 16px;
-  padding: 16px;
-  border: 1px solid #e5e7eb;
-}
-.admin-header { display: flex; justify-content: space-between; align-items: center; }
-.admin-btn {
-  background: #374151;
-  color: #fff;
-  border: none;
-  padding: 8px 14px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 0.88rem;
-}
-.admin-body { display: none; margin-top: 14px; }
-.admin-body.open { display: block; }
-.admin-order {
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  padding: 10px;
-  margin-bottom: 10px;
-  font-size: 0.9rem;
-}
-.test-siren-btn {
-  background: #dc2626;
-  color: #fff;
-  border: none;
-  padding: 8px 12px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 600;
-  margin-bottom: 12px;
-}
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.68);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.active { display: flex; }
+    .bill-card {
+      width: 100%;
+      max-width: 400px;
+      background: linear-gradient(160deg, #fffbeb, #ffedd5);
+      border: 2px solid #f97316;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+    .bill-header {
+      background: linear-gradient(135deg, #ea580c, #dc2626);
+      color: #fff;
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .bill-meta { font-size: 0.85rem; color: #4b5563; margin-bottom: 10px; text-align: left; }
+    .bill-items {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+    .bill-items th, .bill-items td { padding: 6px 4px; border-bottom: 1px dashed #fdba74; }
+    .bill-total {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #b91c1c;
+      margin: 12px 0;
+      text-align: right;
+    }
+    .modal-actions { display: flex; gap: 10px; margin-top: 14px; }
+    .btn-save {
+      flex: 1;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-close {
+      background: #6b7280;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-section {
+      margin-top: 28px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid #e5e7eb;
+    }
+    .admin-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .admin-btn {
+      background: #374151;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .admin-body { display: none; margin-top: 14px; }
+    .admin-body.open { display: block; }
+    .admin-order {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+    .test-siren-btn {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .clear-btn {
+      background: #991b1b;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-left: 8px;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Swati Bhel Center</h1>
+    <p>ताज़ा और चटपटी चाट • Fresh & Crispy Street Food</p>
+  </header>
+
+  <main class="container">
+    <div class="customer-bar">
+      <input type="text" id="custName" placeholder="कस्टमर का नाम (Customer Name)" />
+      <input type="text" id="tableNo" placeholder="टेबल नंबर / पार्सल (Table No.)" />
+    </div>
+
+    <div id="menuGrid" class="menu-grid"></div>
+
+    <section class="admin-section">
+      <div class="admin-header">
+        <strong>Admin Panel (Owner Orders)</strong>
+        <button class="admin-btn" onclick="toggleAdmin()">Open Admin (PIN: 1234)</button>
+      </div>
+      <div id="adminBody" class="admin-body">
+        <button class="test-siren-btn" onclick="playOrderSiren()">Test Order Siren Sound</button>
+        <button class="clear-btn" onclick="clearOrders()">Clear Orders</button>
+        <div id="adminOrdersList"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="order-bar">
+    <div class="order-summary-text">
+      Items: <span id="totalQty">0</span> | Total: <strong id="totalAmt">₹0</strong>
+    </div>
+    <button class="place-btn" onclick="placeOrder()">Place Order & Bill</button>
+  </div>
+
+  <div id="billModal" class="modal-backdrop">
+    <div class="bill-card">
+      <div class="bill-header">
+        <h2>SWATI BHEL CENTER</h2>
+        <small>Digital Order Receipt</small>
+      </div>
+      <div id="billMeta" class="bill-meta"></div>
+      <table class="bill-items">
+        <thead>
+          <tr><th>Item</th><th>Qty</th><th>Price</th></tr>
+        </thead>
+        <tbody id="billItemsBody"></tbody>
+      </table>
+      <div id="billTotal" class="bill-total">Grand Total: ₹0</div>
+      <p style="font-size:0.9rem;color:#9a3412;">धन्यवाद! फिर पधारें 🙏</p>
+      <div class="modal-actions">
+        <button class="btn-save" onclick="downloadBillImage()">Save Bill Image</button>
+        <button class="btn
